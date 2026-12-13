@@ -55,7 +55,7 @@ export function Controls({ compact = false }: { compact?: boolean }) {
         ) : (
           <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" strokeLinejoin="round" /></svg>
         )}
-        <span className={compact ? "" : "hidden 2xl:inline"}>{theme === "dark" ? "Light" : "Dark"}</span>
+        <span className={compact ? "" : "sr-only"}>{theme === "dark" ? "Light" : "Dark"}</span>
       </button>
     </div>
   );
@@ -82,20 +82,20 @@ export default function Header() {
 
   return (
     <header className={`site sticky top-0 z-40 bg-bg/95 backdrop-blur border-b transition-colors ${scrolled ? "border-line" : "border-transparent"}`}>
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-5 h-[76px] flex items-center gap-3 sm:gap-6">
-        <Link href="/" className="min-w-0 no-underline" aria-label="GlobalSpineEvidence.org home"><Logo /></Link>
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-5 h-[76px] flex items-center gap-3 sm:gap-6 xl:gap-4">
+        <Link href="/" className="min-w-0 xl:shrink-0 no-underline" aria-label="GlobalSpineEvidence.org home"><Logo /></Link>
         <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5 ml-auto">
           {NAV.map((n) => {
             const active = n.href === path;
             return (
               <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
-                className={`px-3 py-2 rounded-lg font-semibold text-[.95rem] whitespace-nowrap no-underline hover:bg-soft ${active ? "text-accent" : "text-ink"}`}>
+                className={`px-2 py-2 rounded-lg font-semibold text-[.92rem] whitespace-nowrap no-underline hover:bg-soft ${active ? "text-accent" : "text-ink"}`}>
                 {n.label}
               </Link>
             );
           })}
         </nav>
-        <div className="hidden xl:flex items-center gap-2">
+        <div className="hidden xl:flex items-center gap-2 shrink-0">
           <Controls />
           <Link href="/admin" className="h-11 px-4 rounded-xl bg-ink text-bg font-bold text-[.9rem] inline-flex items-center gap-2 no-underline hover:opacity-90">
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
