@@ -5,7 +5,7 @@ import RatioBar from "@/components/RatioBar";
 import PrintButton from "@/components/PrintButton";
 import { META, getSurgeon } from "@/lib/data";
 import { CODES } from "@/lib/codes";
-import { fmtCount, fmtPhone, fmtRatio, totals, REGION_NAME, type Region, type Surgeon } from "@/lib/metrics";
+import { fmtCount, fmtPhone, fmtRatio, totals, yearsLabel, REGION_NAME, type Region, type Surgeon } from "@/lib/metrics";
 
 export async function generateMetadata(props: PageProps<"/surgeon/[npi]">): Promise<Metadata> {
   const { npi } = await props.params;
@@ -27,7 +27,7 @@ function RegionPanel({ s, region }: { s: Surgeon; region: Region }) {
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
           <h2 id={`h-${region}`} className="text-[1.8rem] font-semibold">{name} spine</h2>
-          <p className="text-muted">{region === "L" ? "Lower back" : "Neck"} · {years[0]}–{years[years.length - 1]} combined</p>
+          <p className="text-muted">{region === "L" ? "Lower back" : "Neck"} · {years.length > 1 ? `${yearsLabel(years)} combined` : `Medicare ${years[0]}`}</p>
         </div>
         <div className="text-right">
           <p className="text-[.85rem] font-bold text-muted">Decompressions per fusion</p>
@@ -124,7 +124,7 @@ export default async function SurgeonPage(props: PageProps<"/surgeon/[npi]">) {
           <h1 className="mt-1 text-[2.4rem] sm:text-[3rem] font-semibold">Dr. {s.f} {s.l}, {s.c}</h1>
           <p className="mt-3 text-[1.08rem]">{s.a}{s.s ? `, ${s.s}` : ""}, {s.ci}, {s.st} {s.z}</p>
           <p className="mt-1 flex flex-wrap gap-x-6 gap-y-1">
-            <a href={`tel:${s.p}`} className="font-bold text-accent tnum">{fmtPhone(s.p)}</a>
+            {s.p && <a href={`tel:${s.p}`} className="font-bold text-accent tnum">{fmtPhone(s.p)}</a>}
             <span className="text-muted tnum">NPI {s.n}</span>
           </p>
         </div>
@@ -156,7 +156,7 @@ export default async function SurgeonPage(props: PageProps<"/surgeon/[npi]">) {
       </details>
 
       <p className="mt-8 text-[.92rem] text-muted max-w-[60rem]">
-        Source: CMS Medicare Physician &amp; Other Practitioners, by Provider and Service, {META.years[0]}–{META.years[META.years.length - 1]}. Medicare fee-for-service patients only. These numbers describe a surgeon&apos;s practice pattern, not the quality of their care. Educational information, not medical advice.
+        Source: CMS Medicare Physician &amp; Other Practitioners, by Provider and Service, {yearsLabel(META.years)}. Medicare fee-for-service patients only. These numbers describe a surgeon&apos;s practice pattern, not the quality of their care. Educational information, not medical advice.
       </p>
     </div>
   );

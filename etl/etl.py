@@ -32,6 +32,8 @@ from codes import EXCLUDED_ADD_ONS, lookup
 
 HERE = Path(__file__).parent
 CHUNK = 250_000
+# Spine operations are billed by these specialties. Organisations (Ent_Cd "O") are skipped.
+SURGEON_TYPES = {"Orthopedic Surgery", "Neurosurgery"}
 csv.field_size_limit(sys.maxsize)
 
 
@@ -78,6 +80,8 @@ def run(ps_files, dac_file, zip_file):
                 hit = code_map.get(code)
                 if not hit:
                     continue
+                if r.get("Rndrng_Prvdr_Ent_Cd", "I") != "I" or r.get("Rndrng_Prvdr_Type") not in SURGEON_TYPES:
+                    continue
                 region, bucket = hit
                 npi = r["Rndrng_NPI"].strip()
                 n = int(float(r["Tot_Srvcs"] or 0))
@@ -90,13 +94,13 @@ def run(ps_files, dac_file, zip_file):
                     people[npi] = {
                         "first": r["Rndrng_Prvdr_First_Name"].title(), "last": r["Rndrng_Prvdr_Last_Org_Name"].title(),
                         "cred": r["Rndrng_Prvdr_Crdntls"], "type": r["Rndrng_Prvdr_Type"],
-                        "addr": r["Rndrng_Prvdr_St1"].title(), "suite": "", "city": r["Rndrng_Prvdr_City"].title(),
+                        "addr": r["Rndrng_Prvdr_St1"].title(), "suite": r.get("Rndrng_Prvdr_St2", "").title(), "city": r["Rndrng_Prvdr_City"].title(),
                         "st": r["Rndrng_Prvdr_State_Abrvtn"], "zip": r["Rndrng_Prvdr_Zip5"][:5], "phone": "",
                     }
         print(f"  {Path(path).name}: year {year}, {stats['rows_kept']:,} spine rows so far", flush=True)
 
     # Practice address and phone from the national clinician file.
-    if dac_file:
+    if dac_file and Path(dac_file).exists():
         for chunk in stream(dac_file):
             for r in chunk:
                 p = people.get(r["NPI"].strip())
@@ -138,6 +142,8 @@ def run(ps_files, dac_file, zip_file):
     meta = {"years": sorted({y for s in out for y in s["y"]}), "surgeons": len(out),
             "built": time.strftime("%Y-%m-%d"), **stats}
     (data / "surgeons.json").write_text(json.dumps({"meta": meta, "surgeons": out}, separators=(",", ":")))
+    sample = all("SAMPLE" in Path(p).name for p in ps_files)
+    (data / "meta.json").write_text(json.dumps({**meta, "sample": sample}))
     (data / "zips.json").write_text(json.dumps(zips, separators=(",", ":")))
 
     (HERE / "out").mkdir(exist_ok=True)

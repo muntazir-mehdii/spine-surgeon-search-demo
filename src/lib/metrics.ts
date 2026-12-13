@@ -59,3 +59,8 @@ export function milesBetween(a: [number, number], b: [number, number]) {
 
 export const RADII = [10, 25, 50, 100, 300] as const;
 export const DEFAULT_THRESHOLD = 3.0;
+
+export function yearsLabel(years: string[]) {
+  const y = [...years].sort();
+  return y.length === 1 ? y[0] : `${y[0]}–${y[y.length - 1]}`;
+}

@@ -3,11 +3,11 @@ import SearchTabs from "@/components/SearchTabs";
 import RatioBar from "@/components/RatioBar";
 import { META, SURGEONS } from "@/lib/data";
 import { DEFAULT_EVIDENCE, DEFAULT_VIDEOS } from "@/lib/content";
-import { fmtRatio, totals } from "@/lib/metrics";
+import { fmtRatio, totals, yearsLabel } from "@/lib/metrics";
 
 export default function Home() {
   // Two real records from the dataset to explain the ratio with.
-  const withT = SURGEONS.map((s) => ({ s, t: totals(s, "L") })).filter((x) => x.t.exact && x.t.total > 150);
+  const withT = SURGEONS.map((s) => ({ s, t: totals(s, "L") })).filter((x) => x.t.exact && x.t.total > 40).sort((a, b) => b.t.total - a.t.total);
   const high = withT.find((x) => x.t.ratio! > 4)!;
   const low = withT.find((x) => x.t.ratio! < 0.8)!;
   const years = META.years;
@@ -32,7 +32,7 @@ export default function Home() {
             <dl className="mt-10 grid grid-cols-3 gap-3 sm:gap-4 max-w-[34rem]">
               {[
                 [META.surgeons.toLocaleString("en-US"), "spine surgeons"],
-                [String(years.length), "years of Medicare data"],
+                [years.length > 1 ? String(years.length) : years[0], years.length > 1 ? "years of Medicare data" : "Medicare data year"],
                 ["2", "Scandinavian trials"],
               ].map(([v, l]) => (
                 <div key={l} className="border-l-4 border-accent pl-3">
@@ -70,12 +70,12 @@ export default function Home() {
           </div>
           <div className="grid gap-5">
             {[{ x: high, tag: "Fuses less often" }, { x: low, tag: "Fuses more often" }].map(({ x, tag }) => (
-              <Link key={x.s.n} href={`/surgeon/${x.s.n}`} className="card p-6 no-underline text-ink hover:border-accent transition-colors block">
+              <div key={x.s.n} className="card p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-[.85rem] font-bold text-muted">Example · Lumbar</p>
-                    <p className="mt-1 font-bold text-[1.2rem]">Dr. {x.s.f} {x.s.l}, {x.s.c}</p>
-                    <p className="text-muted">{x.s.t} · {x.s.ci}, {x.s.st}</p>
+                    <p className="text-[.85rem] font-bold text-muted">Example · Lumbar · Medicare {yearsLabel(years)}</p>
+                    <p className="mt-1 font-bold text-[1.2rem]">{x.s.t === "Neurosurgery" ? "A neurosurgeon" : "An orthopedic surgeon"} in {x.s.st}</p>
+                    <p className="text-muted">Name left out on purpose. Search to see any surgeon.</p>
                   </div>
                   <div className="text-right">
                     <p className="font-serif text-[2.6rem] font-semibold leading-none tnum">{fmtRatio(x.t)}</p>
@@ -86,7 +86,7 @@ export default function Home() {
                 <p className="mt-3 text-[.95rem] tnum">
                   <b>{x.t.decomp}</b> decompression only · <b>{x.t.fusion}</b> including fusion
                 </p>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

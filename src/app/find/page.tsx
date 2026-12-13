@@ -5,7 +5,7 @@ import ZipSearch from "@/components/ZipSearch";
 import RatioBar from "@/components/RatioBar";
 import PrintButton from "@/components/PrintButton";
 import { META, nearby } from "@/lib/data";
-import { DEFAULT_THRESHOLD, RADII, REGION_NAME, fmtPhone, type Region } from "@/lib/metrics";
+import { DEFAULT_THRESHOLD, RADII, REGION_NAME, fmtPhone, yearsLabel, type Region } from "@/lib/metrics";
 
 export const metadata: Metadata = { title: "Find motion-preserving surgeons near you" };
 
@@ -55,7 +55,7 @@ export default async function FindPage(props: PageProps<"/find">) {
         <section aria-labelledby="results-title" className="mt-10">
           <div className="print-only mb-4">
             <p className="font-serif text-[18pt] font-semibold">GlobalSpineEvidence.org</p>
-            <p>Printed {new Date().toLocaleDateString("en-US", { dateStyle: "long" })}. Medicare data {META.years[0]}–{META.years[META.years.length - 1]}.</p>
+            <p>Printed {new Date().toLocaleDateString("en-US", { dateStyle: "long" })}. Medicare data {yearsLabel(META.years)}.</p>
           </div>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -97,7 +97,7 @@ export default async function FindPage(props: PageProps<"/find">) {
                       <Link href={`/surgeon/${r.npi}`} className="font-bold text-[1.2rem] text-ink hover:text-accent">{r.name}, {r.cred}</Link>
                       <p className="text-muted">{r.type}</p>
                       <p className="mt-2 text-[.98rem]">{r.address}{r.suite ? `, ${r.suite}` : ""}<br />{r.city}, {r.st} {r.zip}</p>
-                      <a href={`tel:${r.phone}`} className="mt-1 inline-block font-bold text-accent tnum">{fmtPhone(r.phone)}</a>
+                      {r.phone && <a href={`tel:${r.phone}`} className="mt-1 inline-block font-bold text-accent tnum">{fmtPhone(r.phone)}</a>}
                     </div>
                     <div>
                       <p className="text-[.85rem] font-bold text-muted">Decompressions per fusion</p>
@@ -119,7 +119,7 @@ export default async function FindPage(props: PageProps<"/find">) {
             </ol>
           )}
           <p className="mt-8 text-[.92rem] text-muted max-w-[60rem]">
-            Counts are Medicare fee-for-service {regionName} operations, {META.years[0]} to {META.years[META.years.length - 1]} combined. CMS hides any count under 11 to protect patient privacy, so we treat a hidden year as up to 10 and show the lowest the ratio could be. These numbers describe a surgeon&apos;s practice, not their skill, and are no substitute for a conversation with your doctor.
+            Counts are Medicare fee-for-service {regionName} operations, {yearsLabel(META.years)}{META.years.length > 1 ? " combined" : ""}. CMS hides any count under 11 to protect patient privacy, so we treat a hidden year as up to 10 and show the lowest the ratio could be. These numbers describe a surgeon&apos;s practice, not their skill, and are no substitute for a conversation with your doctor.
           </p>
         </section>
       )}

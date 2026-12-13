@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
+import meta from "@/data/meta.json";
 
 export default function Footer() {
   const path = usePathname();
@@ -37,7 +38,11 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto max-w-[1240px] px-5 py-6 text-[.88rem] text-muted flex flex-col md:flex-row gap-3 md:justify-between">
           <p>Educational information only, not medical advice. Always talk with your own doctor.</p>
-          <p>Data source: CMS Medicare Physician &amp; Other Practitioners files. This build uses a sample dataset with fictional surgeons. ZIP locations © GeoNames (CC BY 4.0).</p>
+          <p>
+            Data source: CMS Medicare Physician &amp; Other Practitioners, by Provider and Service, {meta.years.join(", ")}.{" "}
+            {meta.sample ? "This build uses a sample dataset with fictional surgeons." : "Preview build: procedure code lists are preliminary and not yet reviewed."}{" "}
+            ZIP locations © GeoNames (CC BY 4.0).
+          </p>
         </div>
       </div>
     </footer>
