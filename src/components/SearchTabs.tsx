@@ -15,13 +15,13 @@ export default function SearchTabs() {
         {tabs.map((t) => (
           <button key={t.k} role="tab" id={`tab-${t.k}`} aria-selected={tab === t.k} aria-controls={`panel-${t.k}`} type="button"
             onClick={() => setTab(t.k)}
-            className={`rounded-[.7rem] px-3 py-3 text-left transition-colors ${tab === t.k ? "bg-card shadow-card" : "hover:bg-card/60"}`}>
-            <span className={`block font-bold leading-snug ${tab === t.k ? "text-accent" : "text-ink"}`}>{t.label}</span>
+            className={`rounded-[.7rem] px-3 py-2.5 sm:py-3 text-left transition-colors ${tab === t.k ? "bg-card shadow-card" : "hover:bg-card/60"}`}>
+            <span className={`block font-bold leading-snug text-[.95rem] sm:text-[1rem] ${tab === t.k ? "text-accent" : "text-ink"}`}>{t.label}</span>
             <span className="block text-[.85rem] text-muted">{t.sub}</span>
           </button>
         ))}
       </div>
-      <div className="p-5 sm:p-6">
+      <div className="p-4 sm:p-6">
         <div role="tabpanel" id="panel-zip" aria-labelledby="tab-zip" hidden={tab !== "zip"}><ZipSearch /></div>
         <div role="tabpanel" id="panel-name" aria-labelledby="tab-name" hidden={tab !== "name"}>
           <NameSearch autoFocus={tab === "name"} />

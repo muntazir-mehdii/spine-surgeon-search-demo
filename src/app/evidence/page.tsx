@@ -8,7 +8,7 @@ export default function EvidencePage() {
   const kinds = useMemo(() => ["All", ...Array.from(new Set(items.map((i) => i.kind)))], [items]);
   const list = [...items].filter((i) => kind === "All" || i.kind === kind).sort((a, b) => b.year - a.year);
   return (
-    <div className="mx-auto max-w-[1000px] px-5 pt-12">
+    <div className="mx-auto max-w-[1000px] px-4 sm:px-5 pt-8 sm:pt-12">
       <h1 className="text-[2.4rem] sm:text-[3rem] font-semibold">Global evidence library</h1>
       <p className="mt-4 text-[1.15rem] text-muted max-w-[42rem]">Clinical trials and guidelines on decompression and fusion, summarised in plain language. Every summary links to the original paper.</p>
       <div className="mt-8 flex flex-wrap gap-2" role="radiogroup" aria-label="Filter by type">

@@ -24,13 +24,34 @@ export default async function FindPage(props: PageProps<"/find">) {
   const qs = (o: Record<string, string>) => new URLSearchParams({ zip, radius: String(radius), region, ...o }).toString();
 
   return (
-    <div className="mx-auto max-w-[1240px] px-5 pt-10">
+    <div className="mx-auto max-w-[1240px] px-4 sm:px-5 pt-6 sm:pt-10">
       <div className="no-print">
         <nav aria-label="Breadcrumb" className="text-[.95rem] text-muted"><Link href="/" className="text-muted">Home</Link> / Find surgeons near me</nav>
-        <h1 className="mt-3 text-[2.2rem] sm:text-[2.8rem] font-semibold">Find motion-preserving surgeons near you</h1>
-        <div className="mt-8 card p-6 sm:p-7">
-          <ZipSearch key={`${zip}-${radius}-${region}`} initialZip={zip} initialRadius={radius} initialRegion={region} layout="wide" />
-        </div>
+        <h1 className="mt-3 text-[1.85rem] sm:text-[2.8rem] font-semibold">Find motion-preserving surgeons near you</h1>
+        {result ? (
+          <>
+            <details className="md:hidden mt-6 card group">
+              <summary className="list-none cursor-pointer p-4 flex items-center justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block text-[.82rem] text-muted font-semibold">Your search</span>
+                  <span className="block font-bold truncate tnum">{zip} · {radius} miles · {REGION_NAME[region]}</span>
+                </span>
+                <span className="shrink-0 group-open:hidden"><span className="btn btn-line btn-sm">Change</span></span>
+                <span className="shrink-0 hidden group-open:block"><span className="btn btn-line btn-sm">Close</span></span>
+              </summary>
+              <div className="px-4 pb-5 pt-1">
+                <ZipSearch key={`m-${zip}-${radius}-${region}`} initialZip={zip} initialRadius={radius} initialRegion={region} />
+              </div>
+            </details>
+            <div className="hidden md:block mt-8 card p-6 sm:p-7">
+              <ZipSearch key={`${zip}-${radius}-${region}`} initialZip={zip} initialRadius={radius} initialRegion={region} layout="wide" />
+            </div>
+          </>
+        ) : (
+          <div className="mt-6 sm:mt-8 card p-4 sm:p-7">
+            <ZipSearch key={`${zip}-${radius}-${region}`} initialZip={zip} initialRadius={radius} initialRegion={region} layout="wide" />
+          </div>
+        )}
       </div>
 
       {!zip && (
@@ -59,7 +80,7 @@ export default async function FindPage(props: PageProps<"/find">) {
           </div>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 id="results-title" className="text-[1.7rem] sm:text-[2rem] font-semibold" aria-live="polite">
+              <h2 id="results-title" className="text-[1.45rem] sm:text-[2rem] font-semibold" aria-live="polite">
                 {result.rows.length} {result.rows.length === 1 ? "surgeon" : "surgeons"} within {radius} miles of {zip}
               </h2>
               <p className="mt-1.5 text-muted text-[1.05rem]">
@@ -67,10 +88,10 @@ export default async function FindPage(props: PageProps<"/find">) {
                 {showAll ? "all surgeons, highest ratio first" : <>ratio of <b className="text-ink">{threshold.toFixed(1)} or higher</b>, highest first</>}
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 no-print">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3 no-print w-full sm:w-auto">
               {showAll
-                ? <Link href={`/find?${qs({})}`} className="btn btn-line">Only {threshold.toFixed(1)}+</Link>
-                : <Link href={`/find?${qs({ all: "1" })}`} className="btn btn-line">Show all {result.inRadius} in range</Link>}
+                ? <Link href={`/find?${qs({})}`} className="btn btn-line !px-3 text-[.92rem] sm:text-[1.02rem]">Only {threshold.toFixed(1)}+</Link>
+                : <Link href={`/find?${qs({ all: "1" })}`} className="btn btn-line !px-3 text-[.92rem] sm:text-[1.02rem]">Show all {result.inRadius}<span className="hidden sm:inline">&nbsp;in range</span></Link>}
               <PrintButton />
             </div>
           </div>
@@ -108,10 +129,10 @@ export default async function FindPage(props: PageProps<"/find">) {
                       <div className="mt-3"><RatioBar decomp={r.decomp} fusion={r.fusion} fusionSuppressed={r.fusionSuppressed} /></div>
                       {r.fusionSuppressed > 0 && <p className="mt-2 text-[.85rem] text-muted">Fusions under 11 in {r.fusionSuppressed} {r.fusionSuppressed === 1 ? "year" : "years"}, so this is the lowest the ratio can be.</p>}
                     </div>
-                    <dl className="grid grid-cols-3 md:grid-cols-1 gap-3 md:gap-1.5 text-[.98rem]">
+                    <dl className="grid grid-cols-3 md:grid-cols-1 gap-2 md:gap-1.5 text-[.86rem] sm:text-[.98rem] border-t border-line pt-4 md:border-0 md:pt-0">
                       <div className="md:flex md:justify-between"><dt className="text-muted">Distance</dt><dd className="font-bold tnum">{r.miles.toFixed(1)} mi</dd></div>
-                      <div className="md:flex md:justify-between"><dt className="text-muted">Total operations</dt><dd className="font-bold tnum">{r.total}</dd></div>
-                      <div className="md:flex md:justify-between"><dt className="text-muted">Decompression only</dt><dd className="font-bold tnum">{r.decomp}</dd></div>
+                      <div className="md:flex md:justify-between"><dt className="text-muted"><span className="md:hidden">Operations</span><span className="hidden md:inline">Total operations</span></dt><dd className="font-bold tnum">{r.total}</dd></div>
+                      <div className="md:flex md:justify-between"><dt className="text-muted"><span className="md:hidden">No fusion</span><span className="hidden md:inline">Decompression only</span></dt><dd className="font-bold tnum">{r.decomp}</dd></div>
                     </dl>
                   </li>
                 );

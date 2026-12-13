@@ -68,9 +68,10 @@
 }
 
 /* Senior-friendly type: 19px base, and a reader-controlled size switch. */
-html { font-size: 118.75%; -webkit-text-size-adjust: 100%; }
-html[data-size="lg"] { font-size: 131.25%; }
-html[data-size="xl"] { font-size: 143.75%; }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+@media (min-width: 640px) { html { font-size: 118.75%; } }
+html[data-size="lg"] { font-size: 125% !important; }
+html[data-size="xl"] { font-size: 137.5% !important; }
 
 body {
   background: var(--bg);

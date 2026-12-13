@@ -400,7 +400,7 @@ export default function AdminApp({ meta }: { meta: Meta }) {
   const [tab, setTab] = useState<Tab>("overview");
   const logout = async () => { await fetch("/api/admin/logout", { method: "POST" }); router.refresh(); };
   return (
-    <div className="min-h-dvh grid lg:grid-cols-[330px_1fr]">
+    <div className="min-h-dvh grid lg:grid-cols-[330px_1fr] [&>*]:min-w-0">
       <aside className="border-b lg:border-b-0 lg:border-r border-line bg-soft p-5 lg:sticky lg:top-0 lg:h-dvh flex flex-col gap-6">
         <Link href="/" className="no-underline text-ink"><Logo /></Link>
         <nav aria-label="Admin" className="flex lg:flex-col gap-1 overflow-x-auto -mx-1 px-1">

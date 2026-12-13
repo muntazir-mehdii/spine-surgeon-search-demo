@@ -81,8 +81,9 @@ export default function Header() {
   if (path.startsWith("/admin")) return null;
 
   return (
-    <header className={`site sticky top-0 z-40 bg-bg/95 backdrop-blur border-b transition-colors ${scrolled ? "border-line" : "border-transparent"}`}>
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-5 h-[76px] flex items-center gap-3 sm:gap-6 xl:gap-4">
+    <>
+    <header className={`site sticky top-0 z-40 bg-bg/95 backdrop-blur border-b transition-colors ${scrolled || open ? "border-line" : "border-transparent"}`}>
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-5 h-16 sm:h-[76px] flex items-center gap-3 sm:gap-6 xl:gap-4">
         <Link href="/" className="min-w-0 xl:shrink-0 no-underline" aria-label="GlobalSpineEvidence.org home"><Logo /></Link>
         <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5 ml-auto">
           {NAV.map((n) => {
@@ -102,29 +103,43 @@ export default function Header() {
             Admin
           </Link>
         </div>
-        <button type="button" className="xl:hidden ml-auto shrink-0 h-12 px-3 sm:px-4 rounded-xl border-2 border-line font-bold inline-flex items-center gap-2" aria-label={open ? "Close menu" : "Open menu"}
+        <button type="button" className="xl:hidden ml-auto shrink-0 h-11 w-11 sm:w-auto sm:px-4 rounded-xl border-2 border-line font-bold inline-flex items-center justify-center gap-2" aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
-          <span className="hidden sm:inline">Menu</span>
+          <span className="hidden sm:inline">{open ? "Close" : "Menu"}</span>
         </button>
       </div>
-      {open && (
-        <div id="mobile-nav" className="xl:hidden fixed inset-x-0 top-[76px] bottom-0 bg-bg border-t border-line overflow-y-auto rise">
-          <nav aria-label="Main" className="px-5 py-3 flex flex-col">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="py-4 text-[1.3rem] font-semibold border-b border-line no-underline text-ink">{n.label}</Link>
+    </header>
+    {open && (
+      <div id="mobile-nav" className="site xl:hidden fixed inset-x-0 top-16 sm:top-[76px] bottom-0 z-40 bg-bg overflow-y-auto rise">
+        <div className="px-4 sm:px-5 pt-4 pb-10 max-w-[640px] mx-auto">
+          <Link href="/find" className="flex items-center justify-between gap-4 rounded-2xl bg-accent text-on-accent p-5 no-underline">
+            <span>
+              <span className="block font-bold text-[1.15rem]">Find a surgeon near me</span>
+              <span className="block opacity-90 text-[.92rem]">Search by ZIP code and distance</span>
+            </span>
+            <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </Link>
+          <nav aria-label="Main" className="mt-3 card overflow-hidden">
+            {[...NAV.slice(1), { href: "/nominate", label: "Nominate a surgeon" }].map((n) => (
+              <Link key={n.href} href={n.href} aria-current={n.href === path ? "page" : undefined}
+                className="flex items-center justify-between px-5 py-4 text-[1.1rem] font-semibold border-b border-line last:border-0 no-underline text-ink active:bg-soft">
+                {n.label}
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-muted" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </Link>
             ))}
           </nav>
-          <div className="px-5 py-5 flex flex-col gap-4">
-            <p className="text-muted font-semibold">Reading options</p>
-            <Controls compact />
-            <Link href="/nominate" className="btn mt-2">Nominate a surgeon</Link>
-            <Link href="/admin" className="btn btn-line">Admin sign in</Link>
-          </div>
+          <p className="mt-6 mb-2 text-muted font-semibold text-[.92rem]">Text size and colours</p>
+          <Controls compact />
+          <Link href="/admin" className="mt-6 btn btn-line w-full">
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+            Admin sign in
+          </Link>
         </div>
-      )}
-    </header>
+      </div>
+    )}
+    </>
   );
 }

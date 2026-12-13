@@ -23,7 +23,7 @@ function RegionPanel({ s, region }: { s: Surgeon; region: Region }) {
   const name = REGION_NAME[region];
   const none = t.decomp === 0 && t.fusion === 0;
   return (
-    <section aria-labelledby={`h-${region}`} className="card p-6 sm:p-8">
+    <section aria-labelledby={`h-${region}`} className="card p-5 sm:p-8 min-w-0">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
           <h2 id={`h-${region}`} className="text-[1.8rem] font-semibold">{name} spine</h2>
@@ -31,7 +31,7 @@ function RegionPanel({ s, region }: { s: Surgeon; region: Region }) {
         </div>
         <div className="text-right">
           <p className="text-[.85rem] font-bold text-muted">Decompressions per fusion</p>
-          <p className="font-serif text-[3rem] font-semibold leading-none tnum">{none ? "—" : fmtRatio(t)}</p>
+          <p className="font-serif text-[2.4rem] sm:text-[3rem] font-semibold leading-none tnum">{none ? "—" : fmtRatio(t)}</p>
         </div>
       </div>
 
@@ -114,14 +114,14 @@ export default async function SurgeonPage(props: PageProps<"/surgeon/[npi]">) {
   const codes = Object.entries(s.k[latest]).sort((a, b) => b[1] - a[1]);
 
   return (
-    <div className="mx-auto max-w-[1240px] px-5 pt-10">
+    <div className="mx-auto max-w-[1240px] px-4 sm:px-5 pt-6 sm:pt-10">
       <nav aria-label="Breadcrumb" className="text-[.95rem] text-muted no-print"><Link href="/" className="text-muted">Home</Link> / <Link href="/#lookup" className="text-muted">Look up a surgeon</Link> / Dr. {s.f} {s.l}</nav>
       <div className="print-only mb-3"><p className="font-serif text-[16pt] font-semibold">GlobalSpineEvidence.org</p></div>
 
       <header className="mt-4 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p className="font-bold text-accent">{s.t}</p>
-          <h1 className="mt-1 text-[2.4rem] sm:text-[3rem] font-semibold">Dr. {s.f} {s.l}, {s.c}</h1>
+          <h1 className="mt-1 text-[2rem] sm:text-[3rem] font-semibold">Dr. {s.f} {s.l}, {s.c}</h1>
           <p className="mt-3 text-[1.08rem]">{s.a}{s.s ? `, ${s.s}` : ""}, {s.ci}, {s.st} {s.z}</p>
           <p className="mt-1 flex flex-wrap gap-x-6 gap-y-1">
             {s.p && <a href={`tel:${s.p}`} className="font-bold text-accent tnum">{fmtPhone(s.p)}</a>}
@@ -134,12 +134,12 @@ export default async function SurgeonPage(props: PageProps<"/surgeon/[npi]">) {
         </div>
       </header>
 
-      <div className="mt-10 grid gap-6">
+      <div className="mt-8 sm:mt-10 grid gap-6 [&>*]:min-w-0">
         <RegionPanel s={s} region="L" />
         <RegionPanel s={s} region="C" />
       </div>
 
-      <details className="mt-6 card p-6 sm:p-8 group">
+      <details className="mt-6 card p-5 sm:p-8 group min-w-0">
         <summary className="cursor-pointer font-bold text-[1.15rem] list-none flex items-center justify-between gap-4">
           Which procedure codes were counted in {latest}?
           <span aria-hidden="true" className="text-accent text-[1.6rem] leading-none group-open:rotate-45 transition-transform">+</span>

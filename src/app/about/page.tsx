@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "About the founder and medical discla
 
 export default function About() {
   return (
-    <div className="mx-auto max-w-[1000px] px-5 pt-12">
+    <div className="mx-auto max-w-[1000px] px-4 sm:px-5 pt-8 sm:pt-12">
       <h1 className="text-[2.4rem] sm:text-[3rem] font-semibold">Why this site exists</h1>
       <div className="mt-10 grid gap-10 md:grid-cols-[220px_1fr]">
         <div>
@@ -35,7 +35,7 @@ export default function About() {
           <li>A surgeon&apos;s ratio describes their practice pattern. It does not measure their skill, their results, or whether fusion is right for you.</li>
           <li>Always discuss treatment choices with your own doctor. In an emergency, call 911.</li>
         </ul>
-        <p className="mt-6"><Link href="/pocket-card" className="btn btn-line">Print the 5-question pocket card</Link></p>
+        <p className="mt-6"><Link href="/pocket-card" className="btn btn-line !whitespace-normal text-center">Print the 5-question pocket card</Link></p>
       </section>
     </div>
   );

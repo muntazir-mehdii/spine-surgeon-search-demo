@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next, Source_Serif_4 } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FinderPopup from "@/components/FinderPopup";
 import "./globals.css";
 
 const body = Atkinson_Hyperlegible_Next({ variable: "--font-body", subsets: ["latin"], display: "swap" });
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 // Runs before paint so the saved theme and text size never flash.
-const boot = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('gse-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;var s=localStorage.getItem('gse-size');if(s)d.dataset.size=s}catch(e){}})()`;
+const boot = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('gse-theme')||'light';d.dataset.theme=t;var s=localStorage.getItem('gse-size');if(s)d.dataset.size=s}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <FinderPopup />
       </body>
     </html>
   );
