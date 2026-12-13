@@ -21,7 +21,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1240px] px-5 pt-7 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 grid gap-12 lg:grid-cols-[1fr_minmax(0,560px)] lg:items-start">
           <div className="lg:pt-6">
             <p className="inline-flex items-center gap-2 rounded-full border-2 border-line px-3.5 py-1 sm:px-4 sm:py-1.5 font-bold text-[.82rem] sm:text-[.9rem]">
-              <span className="w-2.5 h-2.5 rounded-full bg-good" aria-hidden="true" /> Free. No sign-up. No ads.
+              <span className="w-2.5 h-2.5 rounded-full bg-ink" aria-hidden="true" /> Free. No sign-up. No ads.
             </p>
             <h1 className="mt-5 sm:mt-6 text-[2.05rem] sm:text-[3.2rem] lg:text-[3.6rem] font-semibold leading-[1.1]">
               Before spine surgery, see how often your surgeon fuses.
