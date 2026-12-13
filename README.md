@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Medicare spine surgeon search (demo)
 
-## Getting Started
+Next.js + Tailwind site with a Python ETL for CMS Medicare spine surgery data.
 
-First, run the development server:
+## What is in here
+- `etl/etl.py` streams the CMS "Medicare Physician & Other Practitioners - by Provider and Service" CSVs in chunks, keeps primary lumbar and cervical spine CPT codes (add-on codes excluded), treats missing rows as CMS suppression (<11), joins the Doctors and Clinicians National File for address and phone, and a ZIP centroid table for distance.
+- `etl/codes.py` the CPT inclusion and exclusion lists.
+- `etl/schema.sql` Supabase/Postgres tables, a multi-year view, and a Haversine `surgeons_near()` function.
+- `etl/generate_sample_cms.py` writes SAMPLE files in the exact CMS layouts. All surgeons in the demo are fictional (NPIs start with 9, phones are 555-01xx). ZIP locations are real (GeoNames, CC BY 4.0).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Run
 ```
+cd etl && python3 generate_sample_cms.py && python3 etl.py
+cd .. && npm install && npm run dev
+```
+Production ETL: `python3 etl/etl.py --ps /data/MUP_PHY_*_Prov_Svc.csv --dac /data/DAC_NationalDownloadableFile.csv`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Admin: `/admin`. Set `ADMIN_PASSWORD` and `ADMIN_SECRET` in the environment.
